@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="输入餐厅代码，探索风格不同的主题餐厅。"
+      content="选择一家餐厅，探索风格不同的主题餐厅。"
     />
     <title>主题餐厅</title>
     <link rel="stylesheet" href="styles.css" />
@@ -18,10 +18,13 @@
           <p class="eyebrow">VIRTUAL DINING CLUB</p>
           <h1 id="welcome-title">欢迎来到<br />主题餐厅</h1>
           <p class="welcome-copy">
-            每扇门后都有一种味道。输入餐厅代码，看看今天为你准备了什么。
+            每扇门后都有一种味道。选择一家餐厅，看看今天为你准备了什么。
           </p>
 
           <form id="restaurant-form" class="restaurant-form">
+            <!-- 旧版代码入口（保留备用）：恢复时取消下方注释，并注释新版下拉入口。
+                 同时按 script.js 中“恢复旧版入口”的说明切换对应逻辑。 -->
+            <!--
             <label for="restaurant-input">餐厅代码</label>
             <div class="input-row">
               <input
@@ -34,6 +37,15 @@
               />
               <button type="submit">进入餐厅</button>
             </div>
+            -->
+            <!-- 新版下拉入口：选择后直接进入，选项由 script.js 自动生成。 -->
+            <label for="restaurant-select">选择餐厅</label>
+            <div class="restaurant-select-wrap">
+              <select id="restaurant-select" name="restaurant" aria-describedby="restaurant-select-hint">
+                <option value="" selected disabled>请选择餐厅</option>
+              </select>
+            </div>
+            <p id="restaurant-select-hint" class="input-hint">选择后即可进入餐厅。</p>
             <!-- 公开营业名单由 script.js 根据 menu-data.js 自动填写。 -->
             <p class="input-hint">今日可选：天鹅大酒楼</p>
             <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
@@ -63,7 +75,9 @@
           <button id="change-restaurant" class="back-button" type="button">
             <span aria-hidden="true">←</span> 更换餐厅
           </button>
+          <!-- 旧版餐厅代码显示，恢复时可取消注释。
           <p id="restaurant-code" class="restaurant-code"></p>
+          -->
         </div>
 
         <div class="restaurant-intro">

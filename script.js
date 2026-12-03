@@ -2,7 +2,9 @@
 const welcomeView = document.querySelector("#welcome-view");
 const restaurantView = document.querySelector("#restaurant-view");
 const restaurantForm = document.querySelector("#restaurant-form");
-const restaurantInput = document.querySelector("#restaurant-input");
+// 旧版输入框引用：恢复旧版入口时取消此行注释。
+// const restaurantInput = document.querySelector("#restaurant-input");
+const restaurantSelect = document.querySelector("#restaurant-select");
 const formMessage = document.querySelector("#form-message");
 const changeRestaurantButton = document.querySelector("#change-restaurant");
 const dishDialog = document.querySelector("#dish-dialog");
@@ -81,11 +83,17 @@ const openRestaurants = restaurants.filter((restaurant) =>
   !restaurant.secret && openRestaurantCodes.includes(restaurant.code)
 );
 document.querySelector(".door-count").textContent = openRestaurants.length;
-document.querySelector(".input-hint").textContent = openRestaurants.length
+document.querySelector("#restaurant-form .input-hint:not(#restaurant-select-hint)").textContent = openRestaurants.length
   ? `今日可选：${openRestaurants.map((restaurant) => restaurant.name).join(" · ")}`
   : "今日暂无公开营业的餐厅";
 
-// 提交表单时，按照名称或代码查找餐厅；隐藏餐厅只接受代码。
+/* 旧版代码入口（保留备用）。恢复旧版入口：
+   1. index.html 中启用旧版输入框，注释新版下拉入口及其提示。
+   2. 本文件顶部启用 restaurantInput 引用，取消下方旧版监听器的注释。
+   3. 注释“新版下拉入口”区块，返回首页处改用保留的旧版两行。
+   餐厅代码显示可按需恢复；餐厅资料里的 code 始终保留供订单使用。
+*/
+/* 提交表单时，按照名称或代码查找餐厅；隐藏餐厅只接受代码。
 restaurantForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -112,6 +120,28 @@ restaurantForm.addEventListener("submit", (event) => {
   formMessage.textContent = "";
   showRestaurant(matchedRestaurant);
 });
+*/
+
+// 新版下拉入口：仅列出公开餐厅；停业餐厅显示名称，但不能选择。
+restaurants.filter((restaurant) => !restaurant.secret).forEach((restaurant) => {
+  const option = document.createElement("option");
+  const isOpen = openRestaurantCodes.includes(restaurant.code);
+  option.value = restaurant.code;
+  option.textContent = isOpen ? restaurant.name : `${restaurant.name}（今日未营业）`;
+  option.disabled = !isOpen;
+  restaurantSelect.append(option);
+});
+
+restaurantForm.addEventListener("submit", (event) => event.preventDefault());
+restaurantSelect.addEventListener("change", () => {
+  const restaurant = restaurants.find((item) =>
+    !item.secret && item.code === restaurantSelect.value && openRestaurantCodes.includes(item.code)
+  );
+  if (!restaurant) return;
+  formMessage.textContent = "";
+  showRestaurant(restaurant);
+});
+// 新版下拉入口结束。
 
 // 把选中餐厅的资料显示到页面上。
 function showRestaurant(restaurant) {
@@ -122,7 +152,8 @@ function showRestaurant(restaurant) {
   document.documentElement.style.setProperty("--accent-soft", restaurant.colors.soft);
   document.documentElement.style.setProperty("--paper", restaurant.colors.paper);
 
-  document.querySelector("#restaurant-code").textContent = `餐厅代码 · ${restaurant.code}`;
+  // 旧版餐厅代码显示（恢复 index.html 对应元素后可启用）：
+  // document.querySelector("#restaurant-code").textContent = `餐厅代码 · ${restaurant.code}`;
   document.querySelector("#restaurant-theme").textContent = restaurant.theme || "";
   document.querySelector("#restaurant-name").textContent = restaurant.name;
   document.querySelector("#restaurant-description").textContent = restaurant.description;
@@ -461,8 +492,32 @@ changeRestaurantButton.addEventListener("click", () => {
   desktopCartButton.hidden = true;
   document.body.classList.remove("restaurant-active");
   welcomeView.hidden = false;
-  restaurantInput.value = "";
+  // 旧版返回首页行为（恢复旧版入口时启用，并注释下方下拉框重置逻辑）：
+  // restaurantInput.value = "";
+  // restaurantInput.focus();
+  restaurantSelect.value = "";
+  formMessage.textContent = "";
   document.title = "主题餐厅";
-  restaurantInput.focus();
+  restaurantSelect.focus();
+  // 回到首页时移除专属链接的片段，刷新后也停留在普通首页。
+  if (window.location.hash) {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+// 隐藏餐厅使用专属链接：在网站网址末尾添加 #MOONRIDE。
+// 放在文件末尾，确保点单、订单和弹窗相关逻辑已初始化后再进入餐厅。
+function openSecretRestaurantFromLink() {
+  let code;
+  try {
+    code = decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase();
+  } catch {
+    return; // 无效的网址片段不影响普通首页使用。
+  }
+  const restaurant = restaurants.find((item) => item.secret && item.code.toUpperCase() === code);
+  if (restaurant) showRestaurant(restaurant);
+}
+
+window.addEventListener("hashchange", openSecretRestaurantFromLink);
+openSecretRestaurantFromLink();

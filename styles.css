@@ -28,7 +28,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -132,6 +133,44 @@ h1 {
 .input-row input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* 新版首页下拉入口；旧版 .input-row 样式继续保留备用。 */
+.restaurant-select-wrap {
+  position: relative;
+  max-width: 650px;
+}
+
+.restaurant-select-wrap::after {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--accent-dark);
+  border-bottom: 2px solid var(--accent-dark);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+#restaurant-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 48px 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#restaurant-select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .input-row button,
