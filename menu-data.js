@@ -56,19 +56,19 @@ const restaurants = [
       paper: "#eef6f2"
     },
     menu: [
-      { name: "红烧排骨", category: "热菜🍲", description: "精选猪肋排，慢炖至肉质酥烂，色泽红亮，来自妈妈的味道。", chef: "李师傅", image: "images/web/IMG_1068.jpg", price: 58 },
-      { name: "卤牛肉", category: "热菜🍲", description: "精选牛肉，经过特制卤料慢煮，肉质鲜嫩，香气扑鼻。", chef: "李师傅", image: "images/web/IMG_1069.jpg", price: 68 },
-      { name: "酸辣白菜", category: "热菜🍲", description: "酸辣开胃，清爽解腻。", chef: "张师傅", image: "images/web/IMG_1070.jpg", price: 18 },
-      { name: "番茄鸡蛋面", category: "主食🍜", description: "番茄的酸甜与鸡蛋的香滑完美融合，限量供应。", chef: "张师傅", image: "images/web/IMG_1071.jpg", price: 16 },
-      { name: "火腿鸡蛋辣炒乌冬面", category: "主食🍜", description: "韩式辣酱浸入软弹的乌冬面，每一口都是享受。", chef: "小张师傅", image: "images/web/IMG_1106.jpg", price: 30 },
-      { name: "清炖牛肋条", category: "热菜🍲", description: "选用新鲜鲈鱼，清蒸至肉质鲜嫩，保留原汁原味。", chef: "小张师傅", image: "images/web/IMG_.jpg", price: 88 },
-      { name: "番茄炖牛腩", category: "热菜🍲", description: "精选澳洲牛肉，番茄与牛腩的完美结合，汤汁浓郁。", chef: "小张师傅", image: "images/web/IMG_1081.jpg", price: 42 },
-      { name: "蒜香蒸菜", category: "热菜🍲", description: "时令蔬菜，每一口都感受到新鲜。", chef: "李师傅", image: "images/web/IMG_1092.jpg", price: 28 },
-      { name: "秘制凉拌菜", category: "凉菜🥗", description: "独家凉拌汁，品尝不一样的味道。", chef: "张师傅", image: "images/web/IMG_1093.jpg", price: 18 },
-      { name: "越南春卷", category: "凉菜🥗", description: "。", chef: "小张师傅", image: "images/web/IMG_1091.jpg", price: 22 },
-      { name: "茶叶蛋", category: "小吃🍢", description: "出口到澳大利亚的特色小吃。", chef: "小张师傅", image: "images/web/IMG_1096.jpg", price: 2 },
-      { name: "蛋白冲剂（一杯）", category: "饮品☕️", description: "每天要吃够蛋白质哦。", chef: "李师傅", image: "images/web/IMG_1094.jpg", price: 8 },
-      { name: "蜂蜜水（一杯）", category: "饮品☕️", description: "甜而不腻，暖心暖胃，主厨的最爱。", chef: "张师傅", image: "images/web/IMG_1095.jpg", price: 8 }
+      { name: "红烧排骨", category: "热菜🍲", description: "精选猪肋排，慢炖至肉质酥烂，色泽红亮，来自妈妈的味道。", chef: "李师傅", image: "images/web/IMG_5441.jpg", price: 58 },
+      { name: "卤牛肉", category: "热菜🍲", description: "精选牛肉，经过特制卤料慢煮，肉质鲜嫩，香气扑鼻。", chef: "李师傅", image: "images/web/IMG_5442.jpg", price: 68 },
+      { name: "酸辣白菜", category: "热菜🍲", description: "酸辣开胃，清爽解腻。", chef: "张师傅", image: "images/web/IMG_5443.jpg", price: 18 },
+      { name: "番茄鸡蛋面", category: "主食🍜", description: "番茄的酸甜与鸡蛋的香滑完美融合，限量供应。", chef: "张师傅", image: "images/web/IMG_5444.jpg", price: 16 },
+      { name: "糖醋排骨", category: "热菜🍲", description: "糖醋口味，酸甜软烂。", chef: "小张师傅", image: "images/web/IMG_0185.jpg", price: 42 },
+      { name: "清炖牛肋条", category: "热菜🍲", description: "精选澳洲牛肋条，清炖保留本味。", chef: "小张师傅", image: "images/web/IMG_0184.jpg", price: 58 },
+      { name: "番茄炖牛腩", category: "热菜🍲", description: "精选澳洲牛肉，番茄与牛腩的完美结合，汤汁浓郁。", chef: "小张师傅", image: "images/web/IMG_1143.jpg", price: 42 },
+      { name: "蒜香蒸菜", category: "热菜🍲", description: "时令蔬菜，每一口都感受到新鲜。", chef: "李师傅", image: "images/web/IMG_5459.jpg", price: 28 },
+      { name: "秘制凉拌菜", category: "凉菜🥗", description: "独家凉拌汁，品尝不一样的味道。", chef: "张师傅", image: "images/web/IMG_5460.jpg", price: 18 },
+      { name: "越南春卷", category: "凉菜🥗", description: "搭配特制甜辣酱，清爽低卡的选择。", chef: "小张师傅", image: "images/web/IMG_0841.jpg", price: 22 },
+      { name: "茶叶蛋", category: "小吃🍢", description: "出口到澳大利亚的特色小吃。", chef: "小张师傅", image: "images/web/IMG_8213.jpg", price: 2 },
+      { name: "蛋白冲剂（一杯）", category: "饮品☕️", description: "每天要吃够蛋白质哦。", chef: "李师傅", image: "images/web/IMG_5462.jpg", price: 8 },
+      { name: "蜂蜜水（一杯）", category: "饮品☕️", description: "甜而不腻，暖心暖胃，主厨的最爱。", chef: "张师傅", image: "images/web/IMG_5463.jpg", price: 8 }
     ]
   },
   {
